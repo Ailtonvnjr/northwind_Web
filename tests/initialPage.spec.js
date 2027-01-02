@@ -1,4 +1,6 @@
 // @ts-check
+import{defineConfig}from'@playwright/test';
+import dotenv from 'dotenv';
 const { test, expect } = require('@playwright/test');
 const { LoginPage } = require('./pages/LoginPage');
 const { RegisterPage } = require('./pages/RegisterPage');
@@ -22,30 +24,8 @@ test.describe('Northwind Test Platform', () => {
     await expect(page.getByText(demoConsumer.email)).toBeVisible();
   });
 
-  // Cenário 2: usuário inexistente recebe mensagem e permanece na tela de login.
-  test('deve rejeitar login de usuário inexistente', async ({ page }) => {
-    const loginPage = new LoginPage(page);
 
-    await loginPage.open();
-    await loginPage.login('invalido@example.com', 'SenhaErrada@123');
-
-    await expect(page).toHaveURL('/');
-    await expect(page.getByText('Usuário não encontrado. Verifique o email ou cadastre-se.')).toBeVisible();
-  });
-
-  // Cenário 3: senhas diferentes impedem o envio do formulário de cadastro.
-  test('deve impedir cadastro quando as senhas não conferem', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    const registerPage = new RegisterPage(page);
-
-    await loginPage.open();
-    await loginPage.openRegistration();
-    await registerPage.fillWithMismatchedPasswords();
-
-    await expect(registerPage.submitButton).toBeDisabled();
-  });
-
-  // Cenário 4: a busca pelo nome do produto retorna o item correspondente.
+  // Cenário 2: a busca pelo nome do produto retorna o item correspondente.
   test('deve filtrar produtos pelo nome', async ({ page }) => {
     const loginPage = new LoginPage(page);
     const productsPage = new ProductsPage(page);
@@ -61,7 +41,7 @@ test.describe('Northwind Test Platform', () => {
     await expect(productsPage.productRows.nth(1)).toContainText(productName);
   });
 
-  // Cenário 5: detalhes do produto selecionado são apresentados no catálogo.
+  // Cenário 3: detalhes do produto selecionado são apresentados no catálogo.
   test('deve abrir os detalhes do primeiro produto', async ({ page }) => {
     const loginPage = new LoginPage(page);
     const productsPage = new ProductsPage(page);

@@ -18,6 +18,10 @@
   "homepage": "https://github.com/Ailtonvnjr/northwind_Web#readme",
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.17.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
   }
 }

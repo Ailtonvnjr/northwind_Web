@@ -7,7 +7,7 @@ class LoginPage {
   }
 
   async open() {
-    await this.page.goto('/');
+    await this.page.goto('https://northwind-test-platform.vercel.app/');
   }
 
   async login(email, password) {
